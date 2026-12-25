@@ -2,16 +2,19 @@
 export const identity = {
   account: 'zhouxinpoker-david',
   project: 'https://github.com/stillisle/still-isle-starter',
-  island: 'https://stillisle.org/'
+  island: 'https://stillisle.org/',
+  archive: 'https://life.bazixiaozu.com/',
+  museum: 'https://museum.zhouhappy.com/',
+  ding: 'https://museum.zhouhappy.com/?museum=Q1051293&item=大克鼎&read=1'
 };
 
 export const episodes = {
   signal: {
     url: 'https://www.xiaoyuzhoufm.com/episode/6b2a8b17ee39310e2e09c625',
-    zh: '投资实战派 E218 · 从一瓶茅台看企业的北极星指标',
-    en: '投资实战派 E218 · What a bottle of Moutai can tell us',
-    cues: ['02:12 茅台与泡泡玛特　·　13:13 制造业与芯片　·　51:32 指标的局限',
-           '02:12 Moutai and Pop Mart · 13:13 Chips and manufacturing · 51:32 Where an indicator falls short']
+    zh: '投资实战派 E218 · 北极星指标，比财报更真实的企业经营信号',
+    en: '投资实战派 E218 · Finding a company’s North Star metric',
+    cues: ['02:12 茅台与泡泡玛特　·　13:13 制造业与芯片　·　21:19 北极星指标和单位经济模型',
+           '02:12 Moutai and Pop Mart · 13:13 Chips and manufacturing · 21:19 North Star metrics and unit economics']
   },
   research: {
     url: 'https://www.xiaoyuzhoufm.com/episode/6aa3ce2f492687f6aad86b6d',
@@ -19,13 +22,7 @@ export const episodes = {
     en: '投资实战派 E199 · How far can AI take an investor?',
     cues: ['36:37 大模型的幻觉　·　50:58 长周期研究的难处',
            '36:37 Model hallucinations · 50:58 Long-term research']
-  },
-  heirs: {
-    url: 'https://www.xiaoyuzhoufm.com/episode/6b24e70af59d3cbe226e1e37',
-    zh: '延伸收听 · 另一场对谈，五代十国为何养子成风？',
-    en: 'A related conversation · Why did so many generals adopt sons?',
-    cues: ['11:15 李嗣源与李存勖　·　24:43 轮到李嗣源选继承人',
-           '11:15 Li Siyuan and Li Cunxu · 24:43 Choosing an heir']
+
   }
 };
 
@@ -38,71 +35,112 @@ export const categories = {
 export const stories = [
   {
     id:'three-prices', section:'business', image:'bottle', listen:['signal','research'],
+    references:[
+      ['https://www.econlib.org/library/Essays/hykKnw.html','哈耶克《知识在社会中的运用》· 第五节','F. A. Hayek, The Use of Knowledge in Society · Part V']
+    ],
     zh:{
-      title:'一瓶茅台，该看哪个价？',
+      title:'从哈耶克到企业的北极星指标？',
       alt:'酒铺柜台上的白瓷酒瓶、算盘和账本',
-      brief:'假如酒厂涨了价，街边烟酒店的收酒价却没动，酒厂多收的钱，究竟从谁的口袋里来？',
+      brief:'锡涨了价，用锡的人就会设法省一点。可我要是买了锡矿的股票，有个问题就绕不过去。到底是哪一座矿停了产？',
       paragraphs:[
-        '假如有一瓶飞天茅台摆在面前，你问值多少钱，可能会听到三个答案。',
-        '酒厂卖给经销商，有一个出厂价。柜台上摆着一个建议零售价。你拎着酒走进街边的烟酒店，问老板今天收不收，他放下手机，又报了一个价。',
-        '我对第三个数字最感兴趣。还想多问一句，照这个价，一箱收不收？十箱呢？',
-        '一瓶酒，老板也许正好有个熟客要。十箱酒，他得掂量下个月能卖掉多少，手里的钱够不够周转。只有把数量放回去，同一个报价才有了分量。',
-        '再做个假设。酒厂把出厂价提高一百块，消费者愿意付的钱没变。销量和其他条件都一样，酒厂每瓶多收的一百块，就从经销商原来的价差里出了。下一轮打款，经销商还愿意进多少货？这时候，我更想看他的进货单。',
-        '在《投资实战派》里聊企业的“北极星指标”，我想找的就是这样一笔能反复观察的买卖。谁付了钱，买走多少，下回还来不来。收酒价只是其中一条线索，得和实际成交、渠道库存放在一起看。',
-        '换成一张用来跑大模型的显卡，我会去翻另一种账本。有人按小时租它，一小时多少钱，一天能租出去几个小时？机器已经卖出去了，买机器的人这门生意才刚开始。'
+        '假如锡涨价了，你是开罐头厂的，和你是买了锡矿股票的，最想知道的事大概不一样。',
+        '哈耶克在《知识在社会中的运用》里举过一个例子。世界上某个地方，锡有了新用途。也可能是有一处锡的供应突然中断。消息还没传到罐头厂，供货商的报价先来了。',
+        '厂长算了算，觉得值得花点钱，把马口铁上的那层锡再镀薄一些。他甚至可以一辈子都不知道，地球另一头到底发生了什么。',
+        '我很喜欢哈耶克这个例子。一个人只知道自己身边那点事，照样能和远在千里之外的陌生人配合。价格替他们传了话。',
+        '可假如我恰巧买了锡矿的股票呢？',
+        '我大概要赶紧去查一件事。停产的那座矿，是谁家的？',
+        '同一个锡价，已经够厂长做决定了。到了股东手里，连这是个好消息还是坏消息，都未必说得清。在《投资实战派》聊完企业的北极星指标，我又想起了这座锡矿。',
+        '拿一瓶飞天茅台来说，酒厂有出厂价，柜台上有建议零售价。我更想把酒拎进街边的烟酒店，问问老板，今天多少钱收？',
+        '等他报完价，先别走。照这个价，一箱收不收？十箱呢？',
+        '一瓶酒，他可能恰好有个熟客要。十箱酒，他得想想库房里还压着多少货，下个月有几场婚宴，钱占在酒上，别的生意还做不做。他懒得把这笔账讲给我听。等他真把钱付出来，我也就知道了他肯把判断押到多大。',
+        '再假设酒厂把出厂价抬高一百元，消费者愿意付的钱没变，销量也没变。酒厂当期每瓶多收的一百元，经销商少赚了一百元。等到下一轮打款，我最想看的，是经销商还肯照原来的量进货吗？',
+        '所以，研究品牌还有多少提价余地，我会跟踪相同规格的酒，在相近的成交量下，市场愿意出到什么价。研究酒厂下一季的生意，我还得翻经销商的进货单。问题换了，该盯的那笔交易也跟着换。',
+        '换到 AI 算力上，这中间隔了一层。芯片公司把卡卖给机房，机房把算力按小时租出去。第一笔买卖已经做完，买卡的人能不能赚到钱，要看第二笔。',
+        '假设同一型号、同样租期的一张卡，每小时租金从 10 元降到 8 元，每天付费使用的时间从 10 小时增加到 18 小时。单价跌了两成，机房一天收到的租金却从 100 元涨到了 144 元。把电费、折旧和运维算进去，才轮到问，这个回报值不值得再添一批卡？',
+        '我给自己挑北极星指标，有个笨办法。先把看好一家企业的理由写下来，再去找一笔买卖。假如我的判断错了，谁会先不肯照原价、原来的量，再买一次？',
+        '那个人手里往往有我最想知道的事。和罐头厂的厂长一样，他没有义务告诉我。'
       ]
     },
     en:{
-      title:'Three prices for one bottle of Moutai',
+      title:'From Hayek to a company’s North Star?',
       alt:'A porcelain bottle, an abacus and a ledger on a shop counter',
-      brief:'Suppose the distiller raises its price and the shop down the street offers the same as yesterday. Who pays the difference?',
+      brief:'A canner can respond to rising tin prices by using less. A shareholder in a mining company has another question. Whose mine shut down?',
       paragraphs:[
-        'Ask what a bottle of Feitian Moutai is worth and you may get three answers.',
-        'There is the price the distributor pays the distiller. There is the suggested retail price on the shelf. Then there is the number a shopkeeper gives you when you walk in with a bottle and ask if he will buy it today.',
-        'That third price interests me. I have one more question. Would you pay that much for a case? For ten?',
-        'He might already have a regular in mind for a single bottle. Ten cases mean thinking about next month’s sales and how much cash he can tie up. The quantity tells me how seriously to take the quote.',
-        'Suppose the distiller raises its price by 100 yuan and customers pay the same as before. With volume and everything else held constant, those extra 100 yuan a bottle come out of the distributor’s spread. How much will the distributor order next time? Now I want to see the purchase order.',
-        'When I talk about a company’s North Star metric on the podcast, I’m looking for a transaction I can observe again and again. Who paid, how much changed hands, and did the buyer come back? I would read a dealer’s bid alongside completed sales and inventory.',
-        'For a GPU that runs AI models, I’d open a different ledger. What does someone pay to rent it for an hour? How many hours a day is it rented? The hardware sale is over just as the buyer’s business begins.'
+        'The price of tin goes up. What you want to know next depends on whether you run a cannery or own shares in a tin mine.',
+        'In The Use of Knowledge in Society, Friedrich Hayek imagines a new use for tin somewhere in the world. Or perhaps a source of supply has disappeared. At the cannery, the supplier’s new quote arrives before the news.',
+        'Imagine the manager deciding that it now pays to apply a thinner coat of tin to the steel. She might go her whole life without knowing what happened on the other side of the world.',
+        'This is what I love about Hayek’s example. People who each know a small patch of the world can adjust to the needs of strangers thousands of miles away. A price carries the message.',
+        'But suppose I own shares in a tin producer. I would have one urgent question.',
+        'Whose mine shut down?',
+        'The price told the manager enough to act. As a shareholder, I can’t even tell whether to celebrate. That gap is where I like to start looking for a company’s North Star metric. I thought of the tin mine again after our conversation on 投资实战派.',
+        'Consider a bottle of Feitian Moutai. The distiller sets a wholesale price. The shop displays a suggested retail price. I want to take the bottle to a dealer down the street and ask what he would pay for it today.',
+        'Once he names a price, stay a minute. Would he pay that for a case? For ten?',
+        'He might have a regular waiting for one bottle. Ten cases mean thinking about his stockroom, next month’s weddings and what else he could do with the cash. He has little reason to walk me through his books. When he actually pays, I learn how much he is willing to stake on his judgment.',
+        'Suppose the distiller raises its price by 100 yuan and the customer pays the same as before. At unchanged volume, each extra 100 yuan the distiller collects comes out of the distributor’s spread. When the next payment falls due, will the distributor order as much?',
+        'To judge how far a brand can raise prices, I would follow actual trades for the same product at comparable volumes. To think about next quarter’s shipments, I want the distributor’s next order. Each question leads to a different transaction.',
+        'AI computing adds a layer. A chipmaker sells a GPU to a data centre, which rents computing time by the hour. By the time the first deal is done, the buyer’s return still hangs on the second.',
+        'Take identical GPUs on comparable terms. Suppose rent drops from ten yuan an hour to eight, while paid use rises from ten hours a day to eighteen. The rate fell 20 percent, yet daily rental revenue rose from 100 yuan to 144. Now allow for power, depreciation and upkeep. Would you buy another batch?',
+        'I have a simple way of choosing a North Star. Write down why I like the business. Then find a transaction. If I am wrong, who will be the first to refuse to buy the same quantity again at the same price?',
+        'That person often knows what I most want to learn. Like the manager of the cannery, they owe me no explanation.'
       ]
     }
   },
   {
-    id:'cavalry', section:'history', image:'cavalry', listen:['heirs'],
-    source:'https://zh.wikisource.org/zh-hans/史記/卷095',
+    id:'cavalry', section:'history', image:'cavalry',
+    references:[
+      ['https://zh.wikisource.org/zh-hans/孟子/公孫丑下','《孟子·公孙丑下》','Mencius · Gongsun Chou II'],
+      ['https://zh.wikisource.org/zh-hans/史記/卷008','《史记·高祖本纪》','Records of the Grand Historian · Gaozu'],
+      ['https://zh.wikisource.org/zh-hans/史記/卷007','《项羽本纪》','Xiang Yu'],
+      ['https://zh.wikisource.org/zh-hans/史記/卷095','《樊郦滕灌列传》','Guan Ying'],
+      ['https://zh.wikisource.org/zh-hans/史記/卷053','《萧相国世家》','Xiao He']
+    ],
     zh:{
-      title:'刘邦的骑兵，听谁的？',
-      alt:'河谷晨光中，两名骑士与一位汉军将领交谈',
-      brief:'楚骑逼近荥阳，汉军推举了两名秦军旧人。刘邦正要任命他们，两个人却先说起了心里的顾虑。',
+      title:'得道者未必多助，得雄兵者得天下',
+      alt:'荥阳附近的河谷里，骑士与汉军将领交谈',
+      brief:'彭城一战，项羽手里分明有天下最能打的兵。照我这个题目推下去，最难解释的，恰恰是项羽怎么输了。',
       paragraphs:[
-        '和明强聊中国历史上为什么常由北向南完成统一，聊到秦汉之际，我被一个小问题绊住了。秦朝亡了，秦军里那些练了多年骑术的人，后来去了哪里？',
-        '《史记》里有两个人的去向。',
-        '刘邦从彭城退到荥阳，楚军骑兵来了很多。汉军要找能带骑兵的人，大家推举了李必、骆甲。他们都是重泉人，原来在秦军做骑士，这时已经是汉军的校尉。',
-        '刘邦打算任命他们。两个人却说，“臣故秦民，恐军不信臣。”',
-        '读到这里，我倒回去看了看前面的两个字，“皆推”。大家都推举他们，两个人却担心大家不信他们。隔着这么近，两句话都说得通。',
-        '坐下来议论谁最懂骑兵，军中尽可以公推李必、骆甲。临敌时，阵前忽然传来一道军令，要你跟着一个从前替秦国打仗的人冲出去。把名字报上去的人，和此刻要把命交出去的人，兴许就是同一个人。',
-        '两人请刘邦从身边挑一位善骑的。刘邦选了灌婴。灌婴年轻，已经打过几场硬仗。李必、骆甲任左右校尉，汉军在荥阳以东大败楚骑。',
-        '再回头看那张南北形势图，我想在荥阳旁边添上这三个人的名字。地图上画一道线，就能把秦换成汉。一个老骑士练出来的本领留了下来，他发出的军令有多少人肯听，却得重新算过。'
-      ],
-      follow:'这篇手记从我和明强在《山河春秋与故人》聊到的一段往事写起。人物和任命的经过，见《史记·樊郦滕灌列传》。',
-      sourceLabel:'读《史记》卷九十五 · 灌婴传'
+        '把这句话写下来，第一个让我为难的人就是项羽。',
+        '和明强在《山河春秋与故人》聊中国历史上为什么常由北向南完成统一，我们很快就聊到了“得道者多助”。我一直有个疑问。读到最后一页，知道谁得了天下，再往前翻，总能替他找出不少人心归附的理由。要是把书合在彭城之战刚打完的那一页呢？',
+        '刘邦东征之前，在洛阳为义帝发丧，哭了三天，派人向诸侯声讨项羽。项羽下令杀了天下共立的义帝，这笔账，该不该算？该。谁肯跟着刘邦去算，又是另一回事。',
+        '司马迁在《高祖本纪》里写刘邦带着五路诸侯的军队进了彭城，用了一个很不客气的字，“劫”。我读到这里，才留意到，站在刘邦这一边的人里头，究竟有多少人是不得不来的？',
+        '《项羽本纪》记汉军五十六万，项羽从齐地带回来的精兵三万。古书里的兵数，很难逐一坐实。我更在意那半天。清晨开打，到中午，汉军就溃了。随后，诸侯见楚强汉败，纷纷离汉归楚。',
+        '从早晨到中午，义帝还是那个义帝，杀他的人也没换。变的是诸侯眼前，谁有本事把谁赶出彭城。',
+        '有时候，先打赢了，来帮忙的人才多起来。',
+        '这就轮到我这个题目的后半句了。彭城的三万楚军要是还算不上雄兵，哪支军队算得上？照此说来，天下就该姓项。',
+        '接着往下读。败兵到了荥阳，陆续归队。萧何又从关中发兵来补。楚军的骑兵追上来，汉军里要找一个能带骑兵的，众人推举了李必、骆甲。两人都在秦军当过骑士。刘邦正要任命，他们却说，“臣故秦民，恐军不信臣。”',
+        '前面明明写着“皆推”，怎么紧跟着又是“恐军不信臣”？',
+        '坐下来议论谁最懂骑兵，我可以举你的名字。明天到了阵前，你一声令下，我肯不肯把命交给你？',
+        '两位老骑士请刘邦从身边挑一个善骑的人。刘邦挑了灌婴，李必、骆甲任左右校尉。这几个人带着汉军骑兵，在荥阳以东打败了楚骑。',
+        '秦亡了。秦人花了许多年练出来的骑兵本领，过了这么短的时间，就用在了汉军身上。再看那张南北形势图，我就想多看一眼，边地上年年打仗，练出来的那些人，天下大乱的时候，最后听了谁的号令？',
+        '还有一个人，离战场更远。天下已定，争功排座次，大家把曹参身上的七十处伤都数出来了。替萧何说话的鄂君，算的却是刘邦败了多少回。前方几次损兵折将，没等刘邦下诏，关中的援兵就到了。汉军困在荥阳，粮食也得从关中往前运。',
+        '七十处伤，看得见。倘若萧何有一回没把人和粮送到，后面的仗兴许就没了。这件事，倒很难在谁身上找一道疤。',
+        '所以我说“得雄兵”，自己最看重的是那个“得”字。一支兵，谁练出来的？谁能把散掉的人再召回来？谁能让昨天还在替别人打仗的老兵，明天带着自己的子弟上阵？',
+        '孟子讲人和，举的是城墙很高、粮食很足，守城的人却弃城而去。我读到荥阳，想的也是人的去留。诸侯走了。两个秦人留了下来。'
+      ]
     },
     en:{
-      title:'Whose orders would the cavalry follow?',
-      alt:'Two mounted officers speaking with a Han commander at dawn',
-      brief:'As the Chu cavalry closed in, the Han soldiers put forward two veterans of Qin. The men themselves had a reservation.',
+      title:'Virtue may win few allies. A great army wins the realm.',
+      alt:'Horsemen speaking with a Han commander in the valley near Xingyang',
+      brief:'At Pengcheng, Xiang Yu had the finest troops in the land. The hardest question my title leaves me with is why he lost.',
       paragraphs:[
-        'Mingqiang and I were talking about why the unification of China so often proceeded from north to south. Around the fall of Qin I got stuck on a smaller question. What became of the men who had spent years learning to ride in its army?',
-        'Sima Qian’s Records of the Grand Historian gives us two names.',
-        'Liu Bang had fallen back from Pengcheng to Xingyang. The Chu cavalry was arriving in force. Asked who could lead the Han horsemen, the men recommended Li Bi and Luo Jia. Both came from Chongquan. Both had ridden for Qin and now held rank in the Han army.',
-        'Liu Bang was ready to appoint them. The two men worried that the troops would not trust them because they had once been subjects of Qin.',
-        'I went back to the words just before that exchange. Everyone recommended them. Yet the men feared they would not be trusted. There is room for both thoughts in a single soldier’s mind.',
-        'In camp, asked who knew the most about cavalry, you might readily name the two veterans. In battle, when a former enemy orders you to ride out with him, you have to stake your life on that answer.',
-        'The two asked Liu Bang to choose a skilled rider from his own circle. He chose Guan Ying, young but already tested in battle. Li Bi and Luo Jia served as his two officers. The Han cavalry routed the Chu horsemen east of Xingyang.',
-        'I want to write those three names beside Xingyang on the map. An old soldier carried his skills across the fall of a dynasty. How many men would follow his orders was an open question all over again.'
-      ],
-      follow:'This essay grew out of a conversation with Mingqiang on 山河春秋与故人. The account of the appointments comes from Sima Qian.',
-      sourceLabel:'Records of the Grand Historian, chapter 95 · Chinese text'
+        'The first person to give me trouble with this title was Xiang Yu.',
+        'Mingqiang and I were talking on 山河春秋与故人 about why China’s unification so often proceeded from north to south. We soon came to Mencius and his belief that a just ruler attracts allies. Read to the last page and you can always go back and find reasons why people rallied to the winner. What if we closed the book just after the battle of Pengcheng?',
+        'Before marching east, Liu Bang held three days of mourning at Luoyang for the murdered Righteous Emperor. He sent envoys to denounce Xiang Yu for ordering the death of the ruler the lords had jointly chosen. The grievance was real. Who would march with Liu Bang to avenge it?',
+        'In his account of Liu Bang, Sima Qian uses a startling verb for the way he brought the troops of five lords to Pengcheng. He writes 劫, to coerce. How many men on Liu Bang’s side had little choice about being there?',
+        'In his account of Xiang Yu, the historian gives Liu Bang 560,000 men and Xiang Yu just 30,000 picked troops returning from Qi. The numbers are hard to verify. What stays with me is the half day. The fighting began at dawn. By noon the Han army had broken. The lords deserted Han for Chu.',
+        'Between dawn and noon, neither the dead emperor’s identity nor his murderer’s had changed. The lords had just seen who could drive whom out of Pengcheng.',
+        'Sometimes the victory comes first. The allies follow.',
+        'Which brings me to the second half of my title. If those men at Pengcheng didn’t constitute a great army, who did? By my reckoning, Xiang Yu should have won the realm.',
+        'Turn the page. At Xingyang the scattered Han troops began to reassemble. Xiao He sent reinforcements from Guanzhong. With Chu cavalry closing in, the army needed someone to lead its horsemen. Everyone recommended Li Bi and Luo Jia. Both had ridden for Qin. Just as Liu Bang was about to appoint them, they voiced a fear that the troops would distrust them because of their origins.',
+        'Everyone recommended them. The men themselves feared no one would follow. How could both be true?',
+        'Around a table I might put your name forward as the best horseman we had. Tomorrow, in the field, would I stake my life on your order?',
+        'The veterans asked Liu Bang to choose a skilled rider from his own circle. He chose Guan Ying, with Li Bi and Luo Jia as his two officers. Together they defeated the Chu cavalry east of Xingyang.',
+        'Qin was gone. The skills its riders had spent years acquiring were already serving Han. Now when I look at a map of the north and south, I wonder about the men who spent year after year fighting on the frontier. Whose orders would they follow when the country fell apart?',
+        'One more man was far from the field. After the war, as the victors argued over honours, they counted seventy wounds on Cao Shen’s body. The man who spoke for Xiao He counted Liu Bang’s defeats instead. Again and again, before a summons could go out, troops were on their way from Guanzhong. Grain, too, had to reach Xingyang.',
+        'You could see the seventy wounds. Had Xiao He failed just once to send men and food, the next battle might never have happened. Where would you look for a scar to show that?',
+        'The word I linger over in the Chinese title is 得, to acquire. Who trained the men? Who could call them back after a rout? Who could trust yesterday’s enemy to lead his own men into battle tomorrow?',
+        'Mencius wrote of a city with high walls and ample grain whose defenders walked away. At Xingyang I too find myself thinking about who left and who stayed. The lords left. Two men from Qin stayed.'
+      ]
     }
   },
   {
@@ -171,7 +209,7 @@ export const stories = [
     }
   },
   {
-    id:'a-light', section:'making', image:'lake',
+    id:'a-light', section:'making', image:'lake', archive:true,
     zh:{
       title:'为什么给 AI 留一盏灯？',
       alt:'柳树下的湖心小屋，窗里透出一盏灯',

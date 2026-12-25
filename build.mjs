@@ -42,7 +42,7 @@ for (const lang of ['zh','en']) {
 <link rel="alternate" hreflang="${pick('en','zh-CN')}" href="${alt}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
 <meta property="og:type" content="${s?'article':'website'}"><link rel="icon" href="assets/seal.svg?v=2">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head><body>
 <a href="#main" class="skip">${pick('跳至正文','Skip to content')}</a>
 <header class="frame"><a class="brand" href="${home}">${banner}</a>
@@ -59,14 +59,26 @@ for (const lang of ['zh','en']) {
   <div><h1>${pick('刚日论经<span>，</span><br>柔日读史<span>。</span>','Economics one day.<br>History the next.')}</h1>
   <p>${introduction}</p></div>
  </section>`;
- const filters=['all',...Object.keys(categories)].map((k,i)=>`<button data-filter="${k}" aria-pressed="${!i}">${i?cat(k):pick('全部','All')}</button>`).join('');
+ const filters=['all',...new Set(mainStories.map(item=>item.section))].map((k,i)=>`<button data-filter="${k}" aria-pressed="${!i}">${i?cat(k):pick('全部','All')}</button>`).join('');
  const notes=`<section class="frame" id="notes"><div class="heading"><h2>${pick('案头手记','Essays')}</h2><div class="filters" hidden>${filters}</div></div>
- <div class="stories">${mainStories.map(s=>`<a class="story" data-section="${s.section}" href="${storyURL(s)}"><figure><img alt="${esc(s[lang].alt)}" width="1900" height="828" src="assets/${s.image}.webp"></figure>
+ <div class="stories pair">${mainStories.map(s=>`<a class="story" data-section="${s.section}" href="${storyURL(s)}"><figure><img alt="${esc(s[lang].alt)}" width="1900" height="828" src="assets/${s.image}.webp"></figure>
  <div class="label">${cat(s.section)}</div><h3>${esc(s[lang].title)}</h3><p>${esc(s[lang].brief)}</p></a>`).join('')}</div></section><script src="tabs.js" defer></script>`;
- const tools=`<section class="frame projects" id="projects"><div class="heading"><h2>${pick('手边的作品','Projects')}</h2></div>
- <div class="work"><img loading="lazy" alt="${pick('息屿夜色','Still Isle at night')}" src="assets/isle.webp" width="1672" height="941"><div><h3>${pick('息屿 · Still Isle','Still Isle · 息屿')}</h3>
- <p>${pick('一座可以停一会儿的小岛。人能看湖上的灯，AI 也能读一行风景。','A quiet island for people and AI. Watch the light on the lake, or read a single line about it.')}</p><div class="links"><a href="${me.island}">${pick('去岛上看看','Visit the island')}</a><a href="${me.project}">GitHub</a></div></div></div>
- <div class="work mini"><h3>${pick('降价这笔账','The cost of a price cut')}</h3><p>${pick('改改售价、成本和杯数，看看一家小店要多做多少生意才划算。','Change the prices, costs and sales volume to see when a promotion pays off.')}</p><a href="${storyURL(stories.find(s=>s.tool))}#calculator">${pick('自己算一笔','Try the calculator')}</a></div>
+ const tools=`<section class="frame projects" id="projects" aria-labelledby="work-heading">
+ <div class="heading"><h2 id="work-heading">${pick('我的作品','My projects')}</h2></div>
+ <div class="museum">
+  <a class="painting" href="${me.museum}" aria-label="${pick('打开山河博物志','Open the museum atlas')}"><img loading="lazy" width="1881" height="836" alt="${pick('青铜鼎与卷轴上的山河，水墨插画','A bronze tripod and a river landscape on an open scroll, in ink and colour')}" src="assets/ding.webp"></a>
+  <div>
+   <div class="label">${pick('中国博物馆探索地图','An atlas of museums in China')}</div>
+   <h3><a href="${me.museum}">山河博物志</a></h3>
+   <p>${pick('上海博物馆的大克鼎重 201.5 公斤。我倒想请你先往鼎里看。内壁上，克用 290 个字，记下周王给了他什么差事，又赏了他哪些田地。','The Da Ke Ding at Shanghai Museum weighs 201.5 kilograms. I’d like you to look inside. In 290 characters, a man named Ke recorded his appointment by the king of Zhou and the land he received.')}</p>
+   <p>${pick('做这张地图，是想让人有两种走法。到了一个地方，找一座馆。惦记一件东西，也可以为它去一座城。','I built this map for two kinds of journeys. Find a museum in the city you’re visiting, or let a single object decide which city to visit next.')}</p>
+   <div class="links"><a class="primary" href="${me.museum}">${pick('打开山河博物志','Explore the atlas')} <span aria-hidden="true">↗</span></a><a href="${esc(me.ding)}">${pick('从大克鼎看起','Start with the Da Ke Ding')}</a></div>
+  </div>
+ </div>
+ <div class="minor"><span>${pick('其他作品','More projects')}</span>
+  <a href="${me.island}">${pick('息屿 · Still Isle','Still Isle')} ↗</a><a href="${me.archive}">${pick('知行档案','知行档案 · Daily journal')} ↗</a>
+  <a href="${storyURL(stories.find(s=>s.tool))}#calculator">${pick('降价这笔账','Price cut calculator')}</a>
+ </div>
  </section>`;
  const listen=keys=>`<div class="listening">${keys.map(k=>{const e=episodes[k];return `<a href="${e.url}" rel="noreferrer"><span class="listen-icon" aria-hidden="true">▶</span><span>${esc(e[lang])}<small>${esc(e.cues[zh?0:1])}</small></span></a>`}).join('')}</div>`;
  const recordings=`<section class="frame recordings" id="podcasts"><div class="heading"><h2>${pick('在《投资实战派》','On the podcast · 投资实战派')}</h2><span>${pick('小宇宙','In Mandarin')}</span></div>${listen(['signal','research'])}</section>`;
@@ -75,7 +87,7 @@ for (const lang of ['zh','en']) {
  <p>${pick('我喜欢把时间拉长一点。看人工智能，想的是十年以后，算力便宜了，什么会变得更贵？读《史记》，又得把自己放回两千年前，试着忘掉结局，想想当时的人手里还有哪些选择。','I like to give a question time. Looking ten years ahead, I wonder what will grow more expensive as computing gets cheaper. Reading Sima Qian takes me back two thousand years. Then I try to forget how the story ends and ask what choices people still had.')}</p>
  <p>${pick('做投资，最后还得回到今天。一家企业说客户离不开它，我想看看，上一笔合同到期时，客户是怎么续的。','Investing brings me back to today. When a company tells me its customers can’t live without it, I want to know what happened the last time a contract came up for renewal.')}</p>
  </div></section>`;
- await writeFile(home,shell(cover+notes+recordings+tools+bio));
+ await writeFile(home,shell(cover+notes+tools+recordings+bio));
  const calc=()=>`<form id="calculator">
  <h2>${pick('换一组数字试试','Try your own numbers')}</h2>
  <p>${pick('假设所有杯子都按活动价出售，其他固定开支不变。金额单位为元。','Assume the offer applies to every cup and other fixed costs stay the same. All prices are in yuan.')}</p>
@@ -90,11 +102,12 @@ for (const lang of ['zh','en']) {
  for (const s of stories){
   const article=s[lang], next=mainStories[(mainStories.indexOf(s)+1)%mainStories.length];
   const body=`<article class="essay frame"><a class="back" href="${home}#notes">${pick('案头手记','Essays')}</a><span class="sep">/</span><span class="rubric">${cat(s.section)}</span>
-  <h1>${esc(article.title)}</h1>
+  <h1>${zh&&s.id==='cavalry'?esc(article.title).replace('，','，<br>'):esc(article.title)}</h1>
   <img class="illustration" width="1900" height="828" src="assets/${s.image}.webp" alt="${esc(article.alt)}">
   ${article.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('\n')}
   ${article.follow?'<p>'+esc(article.follow)+'</p>':''}
   ${s.source?`<p class="citation"><a href="${s.source}">${esc(article.sourceLabel)}</a></p>`:''}
+  ${s.references?`<aside class="sources"><h2>${pick('文中所引','Sources')}</h2><div>${s.references.map(([href,cn,en])=>`<a href="${esc(href)}">${esc(pick(cn,en))}</a>`).join('')}</div></aside>`:''}
   ${s.listen?`<section class="related"><h2>${pick('在小宇宙收听','Listen in Mandarin')}</h2>${listen(s.listen)}</section>`:''}
   ${s.tool?calc():''}
   ${s.id==='a-light'?`<div class="links"><a href="${me.island}">${pick('去息屿','Visit Still Isle')}</a><a href="${me.project}">GitHub</a></div>`:''}
@@ -104,29 +117,33 @@ for (const lang of ['zh','en']) {
 }
 // A profile draft is optional so the site also builds as a standalone repository.
 if (process.argv.includes('--profile')) {
- const entry=stories.find(s=>s.tool);
  const md=`# 大卫 · David
 
 **刚日论经，柔日读史。**
 
 ${horizon.zh}${signature.zh}
 
-算力越来越便宜，什么会变贵？秦朝亡了，秦军的老骑士去了哪里？有些问题，我在播客里和朋友聊，有些留在案头慢慢写。
+做投资时，我想知道，一个价格能替多少人传话。读史时，我喜欢把书合在彭城之战刚打完的那一页，再猜一猜谁会得天下。
 
-${signature.en} What gets more expensive as computing gets cheaper? What happens to the skills of an army when a dynasty falls?
+${signature.en}
+
+## 我的作品 · Projects
+
+**[山河博物志](${me.museum})**　中国博物馆探索地图
+
+到了一个地方，找一座馆。惦记一件东西，也可以为它去一座城。试试从上海博物馆的[大克鼎](${me.ding})开始，往鼎里看一看。
+
+[Explore the museum atlas](${me.museum}) · Find a museum by city, or plan a trip around a single object.
+
+其他作品　[息屿 · Still Isle](${me.island}) · [知行档案](${me.archive})
+
+## 案头手记 · Essays
+
+${mainStories.map(s=>'- ['+s.zh.title+']('+live+s.id+'.html) · ['+s.en.title+']('+live+s.id+'-en.html)').join('\n')}
 
 ## 投资实战派 · Podcast
 
 ${['signal','research'].map(k=>'- ['+episodes[k].zh+']('+episodes[k].url+')').join('\n')}
-
-## 作品 · Projects
-
-- [息屿 · Still Isle](${me.project}) — 读一段湖边的风景，也可以试试 Python 客户端。[Visit the island](${me.island})
-- [降价这笔账 · The cost of a price cut](${live}${entry.id}.html#calculator) — 改改售价和杯数，看看一家小店还能赚多少。[Source](${gh}/${me.account}.github.io/blob/main/calculator.js)
-
-## 案头手记 · Essays
-
-${mainStories.slice(0,3).map(s=>'- ['+s.zh.title+']('+live+s.id+'.html) · ['+s.en.title+']('+live+s.id+'-en.html)').join('\n')}
 
 [个人官网](${live}) · [Website in English](${live}en.html)
 `;

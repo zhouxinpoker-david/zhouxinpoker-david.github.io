@@ -2,9 +2,10 @@
 
 **刚日论经，柔日读史。** [手记、播客和作品](https://zhouxinpoker-david.github.io/) · [Essays, podcasts and projects](https://zhouxinpoker-david.github.io/en.html)
 
+- [山河博物志](https://museum.zhouhappy.com/) · 中国博物馆探索地图 / A museum atlas of China
 - [文章与作品](./content.mjs) / Essays and projects in Chinese and English
 - [多卖一百杯](./calculator.js) / A calculator for the economics of a promotion
-- [Still Isle](https://github.com/stillisle/still-isle-starter) / 息屿的独立项目仓库
+- [息屿 · Still Isle](https://stillisle.org/) · [知行档案](https://life.bazixiaozu.com/)
 
 ## 维护
 
