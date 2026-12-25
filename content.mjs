@@ -2,8 +2,31 @@
 export const identity = {
   account: 'zhouxinpoker-david',
   project: 'https://github.com/stillisle/still-isle-starter',
-  island: 'https://stillisle.org/',
-  x: 'https://x.com/zhouxin2408'
+  island: 'https://stillisle.org/'
+};
+
+export const episodes = {
+  signal: {
+    url: 'https://www.xiaoyuzhoufm.com/episode/6b2a8b17ee39310e2e09c625',
+    zh: '投资实战派 E218 · 从一瓶茅台看企业的北极星指标',
+    en: '投资实战派 E218 · What a bottle of Moutai can tell us',
+    cues: ['02:12 茅台与泡泡玛特　·　13:13 制造业与芯片　·　51:32 指标的局限',
+           '02:12 Moutai and Pop Mart · 13:13 Chips and manufacturing · 51:32 Where an indicator falls short']
+  },
+  research: {
+    url: 'https://www.xiaoyuzhoufm.com/episode/6aa3ce2f492687f6aad86b6d',
+    zh: '投资实战派 E199 · AI 做投研，哪些判断还得自己做？',
+    en: '投资实战派 E199 · How far can AI take an investor?',
+    cues: ['36:37 大模型的幻觉　·　50:58 长周期研究的难处',
+           '36:37 Model hallucinations · 50:58 Long-term research']
+  },
+  heirs: {
+    url: 'https://www.xiaoyuzhoufm.com/episode/6b24e70af59d3cbe226e1e37',
+    zh: '延伸收听 · 另一场对谈，五代十国为何养子成风？',
+    en: 'A related conversation · Why did so many generals adopt sons?',
+    cues: ['11:15 李嗣源与李存勖　·　24:43 轮到李嗣源选继承人',
+           '11:15 Li Siyuan and Li Cunxu · 24:43 Choosing an heir']
+  }
 };
 
 export const categories = {
@@ -14,7 +37,76 @@ export const categories = {
 
 export const stories = [
   {
-    id:'lemonade', section:'business', image:'lemon', tool:true,
+    id:'three-prices', section:'business', image:'bottle', listen:['signal','research'],
+    zh:{
+      title:'一瓶茅台，该看哪个价？',
+      alt:'酒铺柜台上的白瓷酒瓶、算盘和账本',
+      brief:'假如酒厂涨了价，街边烟酒店的收酒价却没动，酒厂多收的钱，究竟从谁的口袋里来？',
+      paragraphs:[
+        '假如有一瓶飞天茅台摆在面前，你问值多少钱，可能会听到三个答案。',
+        '酒厂卖给经销商，有一个出厂价。柜台上摆着一个建议零售价。你拎着酒走进街边的烟酒店，问老板今天收不收，他放下手机，又报了一个价。',
+        '我对第三个数字最感兴趣。还想多问一句，照这个价，一箱收不收？十箱呢？',
+        '一瓶酒，老板也许正好有个熟客要。十箱酒，他得掂量下个月能卖掉多少，手里的钱够不够周转。只有把数量放回去，同一个报价才有了分量。',
+        '再做个假设。酒厂把出厂价提高一百块，消费者愿意付的钱没变。销量和其他条件都一样，酒厂每瓶多收的一百块，就从经销商原来的价差里出了。下一轮打款，经销商还愿意进多少货？这时候，我更想看他的进货单。',
+        '在《投资实战派》里聊企业的“北极星指标”，我想找的就是这样一笔能反复观察的买卖。谁付了钱，买走多少，下回还来不来。收酒价只是其中一条线索，得和实际成交、渠道库存放在一起看。',
+        '换成一张用来跑大模型的显卡，我会去翻另一种账本。有人按小时租它，一小时多少钱，一天能租出去几个小时？机器已经卖出去了，买机器的人这门生意才刚开始。'
+      ]
+    },
+    en:{
+      title:'Three prices for one bottle of Moutai',
+      alt:'A porcelain bottle, an abacus and a ledger on a shop counter',
+      brief:'Suppose the distiller raises its price and the shop down the street offers the same as yesterday. Who pays the difference?',
+      paragraphs:[
+        'Ask what a bottle of Feitian Moutai is worth and you may get three answers.',
+        'There is the price the distributor pays the distiller. There is the suggested retail price on the shelf. Then there is the number a shopkeeper gives you when you walk in with a bottle and ask if he will buy it today.',
+        'That third price interests me. I have one more question. Would you pay that much for a case? For ten?',
+        'He might already have a regular in mind for a single bottle. Ten cases mean thinking about next month’s sales and how much cash he can tie up. The quantity tells me how seriously to take the quote.',
+        'Suppose the distiller raises its price by 100 yuan and customers pay the same as before. With volume and everything else held constant, those extra 100 yuan a bottle come out of the distributor’s spread. How much will the distributor order next time? Now I want to see the purchase order.',
+        'When I talk about a company’s North Star metric on the podcast, I’m looking for a transaction I can observe again and again. Who paid, how much changed hands, and did the buyer come back? I would read a dealer’s bid alongside completed sales and inventory.',
+        'For a GPU that runs AI models, I’d open a different ledger. What does someone pay to rent it for an hour? How many hours a day is it rented? The hardware sale is over just as the buyer’s business begins.'
+      ]
+    }
+  },
+  {
+    id:'cavalry', section:'history', image:'cavalry', listen:['heirs'],
+    source:'https://zh.wikisource.org/zh-hans/史記/卷095',
+    zh:{
+      title:'刘邦的骑兵，听谁的？',
+      alt:'河谷晨光中，两名骑士与一位汉军将领交谈',
+      brief:'楚骑逼近荥阳，汉军推举了两名秦军旧人。刘邦正要任命他们，两个人却先说起了心里的顾虑。',
+      paragraphs:[
+        '和明强聊中国历史上为什么常由北向南完成统一，聊到秦汉之际，我被一个小问题绊住了。秦朝亡了，秦军里那些练了多年骑术的人，后来去了哪里？',
+        '《史记》里有两个人的去向。',
+        '刘邦从彭城退到荥阳，楚军骑兵来了很多。汉军要找能带骑兵的人，大家推举了李必、骆甲。他们都是重泉人，原来在秦军做骑士，这时已经是汉军的校尉。',
+        '刘邦打算任命他们。两个人却说，“臣故秦民，恐军不信臣。”',
+        '读到这里，我倒回去看了看前面的两个字，“皆推”。大家都推举他们，两个人却担心大家不信他们。隔着这么近，两句话都说得通。',
+        '坐下来议论谁最懂骑兵，军中尽可以公推李必、骆甲。临敌时，阵前忽然传来一道军令，要你跟着一个从前替秦国打仗的人冲出去。把名字报上去的人，和此刻要把命交出去的人，兴许就是同一个人。',
+        '两人请刘邦从身边挑一位善骑的。刘邦选了灌婴。灌婴年轻，已经打过几场硬仗。李必、骆甲任左右校尉，汉军在荥阳以东大败楚骑。',
+        '再回头看那张南北形势图，我想在荥阳旁边添上这三个人的名字。地图上画一道线，就能把秦换成汉。一个老骑士练出来的本领留了下来，他发出的军令有多少人肯听，却得重新算过。'
+      ],
+      follow:'这篇手记从我和明强在《山河春秋与故人》聊到的一段往事写起。人物和任命的经过，见《史记·樊郦滕灌列传》。',
+      sourceLabel:'读《史记》卷九十五 · 灌婴传'
+    },
+    en:{
+      title:'Whose orders would the cavalry follow?',
+      alt:'Two mounted officers speaking with a Han commander at dawn',
+      brief:'As the Chu cavalry closed in, the Han soldiers put forward two veterans of Qin. The men themselves had a reservation.',
+      paragraphs:[
+        'Mingqiang and I were talking about why the unification of China so often proceeded from north to south. Around the fall of Qin I got stuck on a smaller question. What became of the men who had spent years learning to ride in its army?',
+        'Sima Qian’s Records of the Grand Historian gives us two names.',
+        'Liu Bang had fallen back from Pengcheng to Xingyang. The Chu cavalry was arriving in force. Asked who could lead the Han horsemen, the men recommended Li Bi and Luo Jia. Both came from Chongquan. Both had ridden for Qin and now held rank in the Han army.',
+        'Liu Bang was ready to appoint them. The two men worried that the troops would not trust them because they had once been subjects of Qin.',
+        'I went back to the words just before that exchange. Everyone recommended them. Yet the men feared they would not be trusted. There is room for both thoughts in a single soldier’s mind.',
+        'In camp, asked who knew the most about cavalry, you might readily name the two veterans. In battle, when a former enemy orders you to ride out with him, you have to stake your life on that answer.',
+        'The two asked Liu Bang to choose a skilled rider from his own circle. He chose Guan Ying, young but already tested in battle. Li Bi and Luo Jia served as his two officers. The Han cavalry routed the Chu horsemen east of Xingyang.',
+        'I want to write those three names beside Xingyang on the map. An old soldier carried his skills across the fall of a dynasty. How many men would follow his orders was an open question all over again.'
+      ],
+      follow:'This essay grew out of a conversation with Mingqiang on 山河春秋与故人. The account of the appointments comes from Sima Qian.',
+      sourceLabel:'Records of the Grand Historian, chapter 95 · Chinese text'
+    }
+  },
+  {
+    id:'lemonade', section:'business', image:'lemon', tool:true, archive:true,
     zh:{
       title:'多卖一百杯，能多赚多少钱？',
       alt:'街边小店的柜台上放着两杯柠檬水',
@@ -47,7 +139,7 @@ export const stories = [
     }
   },
   {
-    id:'charcoal', section:'history', image:'winter',
+    id:'charcoal', section:'history', image:'winter', archive:true,
     source:'https://zh.wikisource.org/wiki/賣炭翁',
     zh:{
       title:'卖炭翁等来了一场好雪',

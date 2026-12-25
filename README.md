@@ -1,6 +1,6 @@
-# 周鑫 · David Zhou
+# 大卫 · David
 
-**刚日论经，柔日读史。** Personal essays on business and history, with small working tools.
+**刚日论经，柔日读史。** [手记、播客和作品](https://zhouxinpoker-david.github.io/) · [Essays, podcasts and projects](https://zhouxinpoker-david.github.io/en.html)
 
 - [文章与作品](./content.mjs) / Essays and projects in Chinese and English
 - [多卖一百杯](./calculator.js) / A calculator for the economics of a promotion

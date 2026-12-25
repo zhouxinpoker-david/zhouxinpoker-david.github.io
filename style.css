@@ -4,7 +4,7 @@ html{scroll-behavior:smooth}
 body{margin:0;font:1rem/1.8 var(--sans);color:var(--ink);background:#fff}
 :lang(en){--serif:Georgia,"Times New Roman",serif}
 html:lang(en) body{--sans:Arial,"Microsoft YaHei",sans-serif}
-html:lang(en) .brand b{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,serif}
+html:lang(en) .brand b{font-family:Georgia,serif;letter-spacing:0}
 h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{font-family:var(--serif);line-height:1.45;font-weight:650;text-wrap:balance}
 button,a{color:inherit;text-decoration:none;transition:color .2s}
@@ -49,6 +49,15 @@ figure{overflow:hidden}
 :lang(en) .label{letter-spacing:.02em}
 :lang(en) .story p,:lang(en) .work p{line-height:1.6}
 .projects{padding-top:5rem}
+.recordings{padding-top:4.8rem}
+.recordings .heading span{font-size:.95rem;color:var(--muted)}
+.listening a{display:flex;align-items:center;gap:1.15rem;padding:1.45rem 0;border-bottom:1px solid var(--line);font:600 1.18rem/1.6 var(--serif)}
+.listening small{display:block;margin-top:.38rem;font:normal .96rem/1.75 var(--sans);color:var(--muted)}
+.listen-icon{flex:0 0 2.35rem;text-align:center;border:1px solid var(--red);border-radius:50%;color:var(--red);font:normal .88rem/2.23rem Arial,sans-serif;padding-left:.12rem}
+.listening a:hover .listen-icon,.listening a:focus-visible .listen-icon{background:var(--red);color:#fff}
+.related{margin-top:2.1rem}
+.related h2{font-size:1.3rem;border-bottom:1px solid var(--ink);padding-bottom:.9rem}
+@media(max-width:745px){.recordings{padding-top:3rem}.listening a{align-items:flex-start;gap:.85rem;font-size:1.05rem}.listening small{font-size:.91rem}.listen-icon{flex-basis:1.95rem;line-height:1.83rem;font-size:.8rem}:lang(en) .recordings .heading span{display:none}}
 .work{display:grid;grid-template-columns:40% 1fr;gap:6%;align-items:center;padding:2.2rem 0}
 .work h3{font-size:1.6rem}
 .work img{width:100%;aspect-ratio:2.2;object-fit:cover}
